@@ -4,6 +4,10 @@ N;CHARSET=UTF-8:김;홍석;;;
 FN;CHARSET=UTF-8:김홍석
 ORG;CHARSET=UTF-8:Collective Joy Consulting
 TITLE;CHARSET=UTF-8:대표코치, 컨설턴트
-ADR;TYPE=WORK;CHARSET=UTF-8:;;낙원상가 5층 500-16호, 삼일대로 428, 종로구, 서울시, 03140;;;대한민국
+TEL;TYPE=CELL:+821095153825
+EMAIL;TYPE=WORK:jycollective@gmail.com
+ADR;TYPE=WORK;CHARSET=UTF-8:;;낙원상가 5층 500-16호, 삼일대로 428;종로구;서울시;03140;대한민국
 URL:https://morabian7-ux.github.io/collective-joy-card/
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/collectivejoy_consulting/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/coop4peace/
 END:VCARD

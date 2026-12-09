@@ -6,7 +6,9 @@
 <meta name="format-detection" content="telephone=no, email=no, address=no">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1d5fb5">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="김홍석">
 <title>김홍석 | Collective Joy Consulting</title>
 <meta name="description" content="김홍석 (Scott Kim) · 대표코치, 컨설턴트 · Collective Joy Consulting">
@@ -29,194 +31,226 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 
 <style>
+  /* ---- design tokens (조율 원칙: 색·간격·모서리는 변수로만 관리) ---- */
   :root {
-    --navy: #1d5fb5;        /* Collective Joy blue (logo): name, org name, buttons */
-    --navy-soft: #2f7bc4;
-    --label: #7d7d7d;       /* small grey labels */
-    --value: #333333;       /* dark grey values */
-    --line: #d4d4d4;        /* card border */
-    --bg: #f2f3f6;          /* page background */
+    --brand: #1d5fb5;        /* logo blue: name, buttons, links */
+    --brand-soft: #2a6fc0;   /* secondary blue: title, organisation */
+    --mint: #5cb88a;         /* logo green: accent bar only */
+    --sky: #2c9bd0;          /* logo light blue: accent bar only */
+    --ink: #222222;          /* main text (contrast > 15:1) */
+    --muted: #5f6368;        /* labels (contrast 6:1, WCAG AA) */
+    --line: #e4e0da;         /* soft warm border */
+    --page: #fffaf6;         /* ivory page background */
     --card: #ffffff;
-    color-scheme: light;    /* keep the card white even in phone dark mode */
+    --radius: 10px;
+    --gap: 24px;
+    --shadow: 0 1px 2px rgba(40, 30, 20, 0.04), 0 8px 24px rgba(40, 30, 20, 0.06);
+    color-scheme: light;     /* keep the card light even in phone dark mode */
   }
 
   * { box-sizing: border-box; }
+
   html {
-    background: var(--bg);
+    background: var(--page);
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     overflow-x: hidden;
   }
+
   body {
     margin: 0;
     min-height: 100vh;
     min-height: 100dvh;
-    background: var(--bg);
-    color: var(--value);
-    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px;          /* 본문 16px 이상 */
+    line-height: 1.6;         /* 한글 줄간격 1.6 이상 */
     -webkit-font-smoothing: antialiased;
-    word-break: keep-all;
+    -moz-osx-font-smoothing: grayscale;
+    word-break: keep-all;     /* 한글 어절 단위 줄바꿈 */
     overflow-wrap: anywhere;
-    /* keep content clear of the notch, home bar and rounded corners */
+    -webkit-tap-highlight-color: transparent;
+    /* clear the notch, home indicator and rounded corners */
     padding:
-      calc(16px + env(safe-area-inset-top))
-      calc(16px + env(safe-area-inset-right))
-      calc(16px + env(safe-area-inset-bottom))
-      calc(16px + env(safe-area-inset-left));
+      max(20px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
+  [hidden] { display: none !important; }
+
+  .wrap {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
   /* in-app browser notice (KakaoTalk, Instagram, etc.) */
   .banner {
     display: none;
-    width: 100%;
-    max-width: 420px;
-    margin-bottom: 12px;
-    padding: 12px 14px;
+    padding: 14px 16px;
     border: 1px solid #e3c96b;
-    border-radius: 6px;
+    border-radius: var(--radius);
     background: #fff7dc;
-    color: #5a4500;
-    font-size: 14px;
-    line-height: 1.55;
+    color: #4d3c00;
+    font-size: 15px;
+    line-height: 1.6;
   }
   .banner.show { display: block; }
   .banner strong { font-weight: 700; }
 
   /* language switch */
-  .topbar {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 12px;
-  }
+  .topbar { display: flex; justify-content: flex-end; }
   .lang-switch {
     display: inline-flex;
-    border: 1px solid var(--navy);
+    border: 1px solid var(--brand);
     border-radius: 999px;
     overflow: hidden;
     background: #fff;
   }
   .lang-switch button {
     min-height: 44px;
-    min-width: 44px;
-    padding: 0 16px;
+    min-width: 64px;
+    padding: 0 18px;
     border: 0;
     background: transparent;
-    color: var(--navy);
+    color: var(--brand);
     font: inherit;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .lang-switch button[aria-pressed="true"] {
-    background: var(--navy);
+    background: var(--brand);
     color: #fff;
+  }
+  .lang-switch button:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: -3px;
   }
 
   /* business card */
   .card {
     position: relative;
     width: 100%;
-    max-width: 420px;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 28px 24px 22px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius);
+    padding: 32px 24px 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: rise 0.5s ease-out both;
   }
-
+  /* logo colours as a balanced bar across the top */
   .card::before {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
-    height: 5px;
-    border-radius: 6px 6px 0 0;
-    background: linear-gradient(90deg, #5cb88a 0%, #2c9bd0 55%, #2a6fd0 100%);
+    height: 6px;
+    background: linear-gradient(90deg, var(--mint) 0%, var(--sky) 55%, var(--brand) 100%);
   }
 
-  .name-row {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-  }
   .name {
     margin: 0;
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
-    color: var(--navy);
-    letter-spacing: -0.2px;
+    line-height: 1.3;
+    color: var(--brand);
+    letter-spacing: -0.3px;
   }
   .name .en-sub {
+    display: block;
+    margin-top: 2px;
     font-size: 16px;
     font-weight: 500;
-    color: var(--navy-soft);
-    margin-left: 6px;
+    color: var(--brand-soft);
   }
   .title {
-    font-size: 14px;
-    color: var(--navy-soft);
-    font-weight: 500;
+    margin: 10px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--brand-soft);
   }
   .dept {
-    margin: 6px 0 0;
-    font-size: 14px;
-    color: var(--value);
+    margin: 2px 0 0;
+    font-size: 15px;
+    color: var(--muted);
   }
-  .program {
-    margin: 4px 0 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--label);
-    white-space: pre-line;
+  .dept:empty { display: none; }
+
+  .rule {
+    margin: 24px 0 8px;
+    border: 0;
+    border-top: 1px solid var(--line);
   }
 
+  /* contact list: one item per row, 44px+ tap height */
   .info {
-    margin: 22px 0 0;
-    display: grid;
-    grid-template-columns: 78px 1fr;
-    column-gap: 8px;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .info dt,
-  .info dd {
-    min-height: 44px;            /* comfortable tap height */
     margin: 0;
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
   }
+  .info .row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .info .row:last-child { border-bottom: 0; }
   .info dt {
-    color: var(--label);
-    font-size: 14px;
+    font-size: 15px;
+    color: var(--muted);
+    padding: 12px 0;
+  }
+  .info dd {
+    margin: 0;
+    min-width: 0;
   }
   .info dd a {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 6px 0;
-    color: var(--value);
+    padding: 10px 0;
+    color: var(--ink);
+    font-size: 16px;
     text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
+    word-break: normal;       /* Korean stays together; only long URLs wrap */
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    touch-action: manipulation;
   }
-  .info dd a:active { color: var(--navy); }
-  .info [hidden] { display: none !important; }
+  .info dd a:hover,
+  .info dd a:active { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+  .info dd a:focus-visible,
+  .save-btn:focus-visible,
+  .lang-switch button:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 
   .footer {
-    margin-top: 26px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
   .footer img {
-    width: 96px;
+    width: 88px;
     height: auto;
     flex-shrink: 0;
   }
@@ -224,112 +258,146 @@
     margin: 0;
     font-size: 16px;
     font-weight: 700;
-    color: var(--navy);
-    line-height: 1.3;
+    color: var(--brand);
+    line-height: 1.4;
   }
   .org-2 {
     margin: 2px 0 0;
-    font-size: 14px;
-    color: var(--navy-soft);
-    line-height: 1.4;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
   }
 
-  /* save button */
+  /* one primary action per screen */
   .save-btn {
     width: 100%;
-    max-width: 420px;
-    min-height: 52px;
-    margin-top: 16px;
+    min-height: 56px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 0;
-    border-radius: 6px;
-    background: var(--navy);
+    border-radius: var(--radius);
+    background: var(--brand);
     color: #fff;
     font: inherit;
-    font-size: 16px;
-    font-weight: 500;
+    font-size: 17px;
+    font-weight: 600;
     text-decoration: none;
     text-align: center;
-    -webkit-tap-highlight-color: transparent;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease;
   }
-  .save-btn:active { opacity: 0.85; }
+  .save-btn:hover { background: #184f9a; }
+  .save-btn:active { background: #15458a; }
 
   .hint {
-    margin: 10px 0 0;
-    font-size: 14px;
-    color: var(--label);
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
     text-align: center;
   }
 
-  /* small phones (360px) */
-  @media (max-width: 360px) {
-    .card { padding: 22px 18px 18px; }
-    .name { font-size: 24px; }
-    .info { grid-template-columns: 68px 1fr; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
   }
 
-  /* landscape phones: keep everything reachable without tight spacing */
+  /* small phones (360px and below) */
+  @media (max-width: 360px) {
+    body { font-size: 15px; }
+    .card { padding: 26px 18px 20px; }
+    .name { font-size: 25px; }
+    .info .row { grid-template-columns: 66px 1fr; column-gap: 8px; }
+    .footer img { width: 72px; }
+  }
+
+  /* landscape phones: keep everything reachable */
   @media (orientation: landscape) and (max-height: 500px) {
     body { justify-content: flex-start; }
-    .topbar { margin-bottom: 8px; }
-    .card { padding: 18px 20px; }
-    .info { margin-top: 12px; }
-    .footer { margin-top: 14px; }
+    .card { padding: 22px 22px 18px; }
+    .rule { margin: 16px 0 4px; }
+    .footer { margin-top: 16px; padding-top: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="banner" id="inAppBanner" role="status">
-  <strong>앱 안의 브라우저에서는 연락처 저장이 안 될 수 있어요.</strong><br>
-  오른쪽 위 메뉴 → <strong>다른 브라우저로 열기</strong>를 눌러 주세요.<br>
-  <span lang="en">If you opened this in an app's browser, tap the menu (top right) → Open in browser.</span>
-</div>
-
-<div class="topbar">
-  <div class="lang-switch" role="group" aria-label="Language">
-    <button type="button" data-lang="en" aria-pressed="false">English</button>
-    <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+<div class="wrap">
+  <div class="banner" id="inAppBanner" role="status">
+    <strong>앱 안의 브라우저에서는 연락처 저장이 안 될 수 있어요.</strong><br>
+    오른쪽 위 메뉴 → <strong>다른 브라우저로 열기</strong>를 눌러 주세요.<br>
+    <span lang="en">If you opened this in an app's browser, tap the menu (top right) → Open in browser.</span>
   </div>
-</div>
 
-<main class="card" id="card">
-  <div class="name-row">
-    <h1 class="name" id="name"></h1>
-    <span class="title" id="title"></span>
-  </div>
-  <p class="dept" id="dept"></p>
-  <p class="program" id="program" hidden></p>
-
-  <dl class="info">
-    <dt id="lbl-email" data-row="email">E-mail</dt>
-    <dd data-row="email"><a id="email" href="#">&nbsp;</a></dd>
-
-    <dt id="lbl-mobile" data-row="mobile">Mobile</dt>
-    <dd data-row="mobile"><a id="mobile" href="#">&nbsp;</a></dd>
-
-    <dt id="lbl-address">Address</dt>
-    <dd><a id="address" href="#" target="_blank" rel="noopener">—</a></dd>
-  </dl>
-
-  <div class="footer">
-    <img src="cj-mark.png" alt="Collective Joy Consulting" width="96">
-    <div>
-      <p class="org-1" id="org1"></p>
-      <p class="org-2" id="org2"></p>
+  <div class="topbar">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
     </div>
   </div>
-</main>
 
-<a class="save-btn" id="saveBtn" href="contact-ko.vcf" download="contact-ko.vcf">연락처 저장</a>
-<p class="hint" id="hint"></p>
+  <main class="card" id="card">
+    <h1 class="name" id="name"></h1>
+    <p class="title" id="title"></p>
+    <p class="dept" id="dept"></p>
+
+    <hr class="rule">
+
+    <dl class="info">
+      <div class="row" data-row="email">
+        <dt id="lbl-email">이메일</dt>
+        <dd><a id="email" href="#"></a></dd>
+      </div>
+      <div class="row" data-row="mobile">
+        <dt id="lbl-mobile">휴대폰</dt>
+        <dd><a id="mobile" href="#"></a></dd>
+      </div>
+      <div class="row" data-row="address">
+        <dt id="lbl-address">주소</dt>
+        <dd><a id="address" href="#" target="_blank" rel="noopener"></a></dd>
+      </div>
+      <div class="row" data-row="instagram">
+        <dt>Instagram</dt>
+        <dd><a id="instagram" href="#" target="_blank" rel="noopener"></a></dd>
+      </div>
+      <div class="row" data-row="linkedin">
+        <dt>LinkedIn</dt>
+        <dd><a id="linkedin" href="#" target="_blank" rel="noopener"></a></dd>
+      </div>
+    </dl>
+
+    <div class="footer">
+      <img src="cj-mark.png" alt="Collective Joy Consulting" width="88" height="31">
+      <div>
+        <p class="org-1" id="org1"></p>
+        <p class="org-2" id="org2"></p>
+      </div>
+    </div>
+  </main>
+
+  <a class="save-btn" id="saveBtn" href="contact-ko.vcf" download="contact-ko.vcf">연락처 저장</a>
+  <p class="hint" id="hint"></p>
+</div>
 
 <script>
 (function () {
   "use strict";
+
+  /* ---- shared contact details (public business card) ---- */
+  var EMAIL = "jycollective@gmail.com";
+  var TEL = "+821095153825";
+  var TEL_VIEW = "010-9515-3825";
+  var INSTAGRAM = "https://www.instagram.com/collectivejoy_consulting/";
+  var INSTAGRAM_VIEW = "@collectivejoy_consulting";
+  var LINKEDIN = "https://www.linkedin.com/in/coop4peace/";
 
   var DATA = {
     ko: {
@@ -337,9 +405,8 @@
       nameEn: "Scott Kim",
       title: "대표코치, 컨설턴트",
       dept: "",
-      program: "",
-      labels: { email: "E-mail", mobile: "Mobile", address: "Address" },
-      mobile: "",
+      labels: { email: "이메일", mobile: "휴대폰", address: "주소" },
+      linkedinText: "프로필 보기",
       address: "서울시 종로구 삼일대로 428 낙원상가 5층 500-16호 (03140)",
       org1: "Collective Joy Consulting",
       org2: "",
@@ -351,9 +418,8 @@
       nameEn: "",
       title: "Chief Executive Officer",
       dept: "Coach & Consultant",
-      program: "",
       labels: { email: "E-mail", mobile: "Mobile", address: "Address" },
-      mobile: "",
+      linkedinText: "View profile",
       address: "Nakwon Arcade 5F, Unit 500-16, 428 Samil-daero, Jongno-gu, Seoul 03140, Korea",
       org1: "Collective Joy Consulting",
       org2: "",
@@ -362,42 +428,40 @@
     }
   };
 
-  // Personal contact details are intentionally left empty.
-  // Fill these in (e.g. "jy@example.com", "+82...") to show the E-mail / Mobile rows.
-  var EMAIL = "";
-  var TEL = "";
-
   var $ = function (id) { return document.getElementById(id); };
+
+  function setLink(id, href, text) {
+    var el = $(id);
+    el.href = href;
+    el.textContent = text;
+    if (/^https?:/.test(href)) { el.target = "_blank"; el.rel = "noopener"; }
+    else { el.removeAttribute("target"); el.removeAttribute("rel"); }
+  }
 
   function render(lang) {
     var d = DATA[lang];
     document.documentElement.lang = lang;
 
-    $("name").innerHTML = d.name + (d.nameEn ? '<span class="en-sub">' + d.nameEn + "</span>" : "");
+    var name = $("name");
+    name.textContent = d.name;
+    if (d.nameEn) {
+      var sub = document.createElement("span");
+      sub.className = "en-sub";
+      sub.textContent = d.nameEn;
+      name.appendChild(sub);
+    }
     $("title").textContent = d.title;
     $("dept").textContent = d.dept;
-
-    var prog = $("program");
-    prog.textContent = d.program;
-    prog.hidden = !d.program;
 
     $("lbl-email").textContent = d.labels.email;
     $("lbl-mobile").textContent = d.labels.mobile;
     $("lbl-address").textContent = d.labels.address;
 
-    $("email").textContent = EMAIL;
-    $("email").href = "mailto:" + EMAIL;
-
-    $("mobile").textContent = TEL;
-    $("mobile").href = "tel:" + TEL;
-
-    document.querySelectorAll("[data-row]").forEach(function (el) {
-      var key = el.getAttribute("data-row");
-      el.hidden = (key === "email" && !EMAIL) || (key === "mobile" && !TEL);
-    });
-
-    $("address").textContent = d.address;
-    $("address").href = "https://map.naver.com/p/search/" + encodeURIComponent(d.address);
+    setLink("email", "mailto:" + EMAIL, EMAIL);
+    setLink("mobile", "tel:" + TEL, TEL_VIEW);
+    setLink("address", "https://map.naver.com/p/search/" + encodeURIComponent(d.address), d.address);
+    setLink("instagram", INSTAGRAM, INSTAGRAM_VIEW);
+    setLink("linkedin", LINKEDIN, d.linkedinText);
 
     $("org1").textContent = d.org1;
     $("org2").textContent = d.org2;
@@ -464,8 +528,7 @@
   }
 
   /* ---- start ---- */
-  var lang = currentLang();
-  render(lang);
+  render(currentLang());
 
   document.querySelectorAll(".lang-switch button").forEach(function (b) {
     b.addEventListener("click", function () {

@@ -4,6 +4,10 @@ N:Kim;Scott;;;
 FN:Scott Kim
 ORG:Collective Joy Consulting
 TITLE:Chief Executive Officer
-ADR;TYPE=WORK:;;Nakwon Arcade 5F, Unit 500-16, 428 Samil-daero, Jongno-gu;Seoul;;03140;South Korea
+TEL;TYPE=CELL:+821095153825
+EMAIL;TYPE=WORK:jycollective@gmail.com
+ADR;TYPE=WORK:;;Nakwon Arcade 5F, Unit 500-16, 428 Samil-daero;Jongno-gu;Seoul;03140;South Korea
 URL:https://morabian7-ux.github.io/collective-joy-card/
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/collectivejoy_consulting/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/coop4peace/
 END:VCARD
