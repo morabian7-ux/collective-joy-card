@@ -1,10 +1,9 @@
 BEGIN:VCARD
 VERSION:3.0
-N:[Last];[First];;;
-FN:[Name]
-ORG:[Organization]
-TITLE:[Title]
-TEL;TYPE=CELL:+820000000000
-EMAIL;TYPE=WORK:your-email@example.com
-ADR;TYPE=WORK:;;[Address];;;;South Korea
+N:Kim;Scott;;;
+FN:Scott Kim
+ORG:Collective Joy Consulting
+TITLE:Chief Executive Officer
+ADR;TYPE=WORK:;;Nakwon Arcade 5F, Unit 500-16, 428 Samil-daero, Jongno-gu;Seoul;;03140;South Korea
+URL:https://morabian7-ux.github.io/collective-joy-card/
 END:VCARD

@@ -4,24 +4,24 @@ Page QR code for the digital business card.
 Creates, from one URL:
   qr-page.png       1000x1000 px, navy modules on white, for phone screens
   qr-page.svg       vector version, sharp at any print size
-  qr-page-logo.png  1000x1000 px with the SNU crest in the centre
+  qr-page-logo.png  1000x1000 px with the Collective Joy mark in the centre
 
 Error correction is level H (about 30% recoverable), so the centre logo is safe.
 
-Usage (run from the snu-card folder):
-  python make_qr_page.py https://your-card.vercel.app/
+Usage (run from this folder):
+  python make_qr_page.py https://morabian7-ux.github.io/collective-joy-card/
 """
 import sys
 import qrcode
 from qrcode.constants import ERROR_CORRECT_H
 from PIL import Image, ImageDraw
 
-NAVY = (27, 58, 138)      # #1b3a8a, same as the card name colour
+NAVY = (29, 95, 181)      # #1d5fb5, same as the card name colour
 WHITE = (255, 255, 255)
 SIZE = 1000               # px for PNG outputs
 BORDER = 4                # quiet zone, in modules (QR spec minimum)
-LOGO_WIDTH = 190          # centre crest width, px (about 19% of the code)
-LOGO_PAD = 12             # white backing around the crest, px
+LOGO_WIDTH = 190          # centre mark width, px (about 19% of the code)
+LOGO_PAD = 12             # white backing around the mark, px
 
 
 def build_matrix(url: str):
@@ -67,7 +67,7 @@ def save_svg(matrix, path: str) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" '
         f'viewBox="0 0 {n} {n}" shape-rendering="crispEdges">\n'
         f'  <rect width="{n}" height="{n}" fill="#ffffff"/>\n'
-        f'  <path fill="#1b3a8a" d="{"".join(parts)}"/>\n'
+        f'  <path fill="#1d5fb5" d="{"".join(parts)}"/>\n'
         '</svg>\n'
     )
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -84,7 +84,7 @@ def main() -> None:
     print("saved qr-page.png")
     save_svg(matrix, "qr-page.svg")
     print("saved qr-page.svg")
-    save_png(matrix, "qr-page-logo.png", logo_path="snu-logo.png")
+    save_png(matrix, "qr-page-logo.png", logo_path="cj-mark.png")
     print("saved qr-page-logo.png")
     print(f"modules per side (with border): {len(matrix)}; url: {url}")
 

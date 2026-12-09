@@ -1,8 +1,8 @@
 """
 QR code generator for the digital business card.
 
-Usage (run from the snu-card folder):
-  python make_qr.py contact              -> qr-contact.png (vCard: name, phone, email, org; no photo)
+Usage (run from the 조율명함_김홍석 folder):
+  python make_qr.py contact              -> qr-contact.png (vCard: name, org, title; no phone/email)
   python make_qr.py page https://...     -> qr-page.png    (QR for the deployed card page URL)
 """
 import sys
@@ -11,11 +11,10 @@ import qrcode
 CONTACT_VCARD = "\r\n".join([
     "BEGIN:VCARD",
     "VERSION:3.0",
-    "N:[Last];[First];;;",
-    "FN:[Name]",
-    "ORG:[Organization]",
-    "TEL;TYPE=CELL:+820000000000",
-    "EMAIL;TYPE=WORK:your-email@example.com",
+    "N;CHARSET=UTF-8:김;홍석;;;",
+    "FN;CHARSET=UTF-8:김홍석",
+    "ORG;CHARSET=UTF-8:Collective Joy Consulting",
+    "TITLE;CHARSET=UTF-8:대표코치, 컨설턴트",
     "END:VCARD",
 ]) + "\r\n"
 

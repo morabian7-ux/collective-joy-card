@@ -1,10 +1,9 @@
 BEGIN:VCARD
 VERSION:3.0
-N;CHARSET=UTF-8:[성];[이름];;;
-FN;CHARSET=UTF-8:[이름]
-ORG;CHARSET=UTF-8:[기관명]
-TITLE;CHARSET=UTF-8:[직함]
-TEL;TYPE=CELL:+820000000000
-EMAIL;TYPE=WORK:your-email@example.com
-ADR;TYPE=WORK;CHARSET=UTF-8:;;[주소];;;;대한민국
+N;CHARSET=UTF-8:김;홍석;;;
+FN;CHARSET=UTF-8:김홍석
+ORG;CHARSET=UTF-8:Collective Joy Consulting
+TITLE;CHARSET=UTF-8:대표코치, 컨설턴트
+ADR;TYPE=WORK;CHARSET=UTF-8:;;낙원상가 5층 500-16호, 삼일대로 428, 종로구, 서울시, 03140;;;대한민국
+URL:https://morabian7-ux.github.io/collective-joy-card/
 END:VCARD

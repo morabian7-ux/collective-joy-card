@@ -1,26 +1,28 @@
 # 조율명함_김홍석
 
-디지털 명함 템플릿(snu-card 기반)입니다. 개인 연락처와 소속 정보는 모두 `[대괄호]` 자리표시자나 `your-email@example.com`, `+820000000000` 같은 예시 값으로 바꿔 두었습니다.
+Collective Joy Consulting 디지털 명함 (김홍석 / Scott Kim). 한국어·English 전환, 연락처(.vcf) 저장 기능이 있는 단일 페이지입니다.
 
-## 채울 곳
+- 페이지: https://morabian7-ux.github.io/collective-joy-card/
+- QR: `qr-page-logo.png` (가운데 조율 로고 포함), `qr-page.png`, `qr-page.svg`
 
-1. **index.html**
-   - `DATA.ko`, `DATA.en`의 `[이름]`, `[직함]`, `[소속]`, `[주소]`, `[기관명]` 등
-   - 이메일과 전화번호: `your-email@example.com`, `+820000000000`를 실제 값으로 바꿉니다 (링크와 vCard 모두 같은 값 사용)
-   - 상단 `<meta>` 태그의 `[이름]`, `[직함]`, `[소속]`, `[기관명]`
-   - `og:url`, `og:image`의 `YOUR-DOMAIN`은 배포 후 실제 주소로 바꿉니다
-2. **contact-ko.vcf**, **contact-en.vcf**: 자리표시자와 이메일, 전화번호를 채웁니다
-3. **make_qr.py**: `CONTACT_VCARD`의 이름, 기관, 전화, 이메일을 같은 값으로 맞춥니다
-4. **manifest.webmanifest**: `name`, `short_name`의 `[이름]`을 채웁니다
-5. **snu-logo.png**: 서울대 마크가 들어 있습니다. 다른 기관이면 이 파일을 교체하고, 아이콘 세 개(`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`)와 index.html 안의 base64 로고도 새로 만들어야 합니다
+## 개인 연락처 추가 (선택)
 
-## 배포 후
+공개 페이지에는 이메일·휴대폰을 넣지 않았습니다. 추가하려면:
+
+1. **index.html**의 `var EMAIL = "";`, `var TEL = "";`에 값을 넣습니다. 값이 있으면 해당 줄이 자동으로 나타납니다.
+2. **contact-ko.vcf**, **contact-en.vcf**에 `TEL;TYPE=CELL:+82...`, `EMAIL;TYPE=WORK:...` 줄을 추가합니다.
+
+## 문구·디자인 수정
+
+- **index.html** `DATA.ko`, `DATA.en`: 이름, 직함, 주소, 기관명
+- 색상은 `:root`의 `--navy`, `--navy-soft`를 바꾸면 됩니다 (로고 블루 #1d5fb5 기준)
+- **cj-logo.png** (전체 로고), **cj-mark.png** (마크만): 로고 파일이며 명함 하단과 QR 가운데에 사용됩니다
+- 아이콘 `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`는 cj-mark.png로 만들어져 있습니다
+
+## QR 다시 만들기
+
+페이지 주소가 바뀌면 (Python 3.12, `pip install qrcode pillow` 필요):
 
 ```powershell
-python make_qr_page.py https://<배포주소>/
-python make_qr.py contact
+python make_qr_page.py https://morabian7-ux.github.io/collective-joy-card/
 ```
-
-- `make_qr_page.py`는 `qr-page.png`, `qr-page.svg`, `qr-page-logo.png`를 만듭니다
-- `make_qr.py contact`는 `qr-contact.png`를 만듭니다
-- 두 스크립트를 실행하기 전에 Python 3.12와 `pip install qrcode pillow`가 필요합니다
