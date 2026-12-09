@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:[Last];[First];;;
+FN:[Name]
+ORG:[Organization]
+TITLE:[Title]
+TEL;TYPE=CELL:+820000000000
+EMAIL;TYPE=WORK:your-email@example.com
+ADR;TYPE=WORK:;;[Address];;;;South Korea
+END:VCARD
